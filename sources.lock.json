@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "id": "gb-fca-misleading-promo",
+      "country": "gb",
+      "title": "FCA - Misleading financial promotions",
+      "source_url": "https://www.fca.org.uk/consumers/misleading-financial-promotions",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "gb-ico-personal-info",
+      "country": "gb",
+      "title": "ICO - Personal information: what is it?",
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/personal-information-what-is-it/",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "gb-gov-sanctions-regime",
+      "country": "gb",
+      "title": "GOV.UK - UK sanctions",
+      "source_url": "https://www.gov.uk/guidance/uk-sanctions",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "us-ofac-sanctions-list",
+      "country": "us",
+      "title": "US Treasury OFAC - Sanctions List Service",
+      "source_url": "https://sanctionslist.ofac.treas.gov/",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "us-doj-fcpa-bribery",
+      "country": "us",
+      "title": "US DOJ - Foreign Corrupt Practices Act",
+      "source_url": "https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act",
+      "checked_on": "2026-12-11"
+    }
+  ]
+}

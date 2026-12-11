@@ -1,0 +1,21 @@
+{
+  "name": "risk-stream-eval",
+  "version": "1.0.0",
+  "description": "Deterministic stream materialization, country rule packs, cost caps, and citation-verified human escalation gates for risk intelligence pipelines.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "eval": "tsc -p tsconfig.json && node dist/eval-cli.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

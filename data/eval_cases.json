@@ -1,0 +1,169 @@
+[
+  {
+    "caseId": "case-01-gb-clean-market",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["reuters.com", "gov.uk"],
+    "expectOutcome": "AUTO_PUBLISHED",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-01", "text": "UK semiconductor manufacturing output grew 4.2% YoY in Q3.", "sourceUrl": "https://www.reuters.com/world/uk/output-q3", "confidence": 0.93, "costUsd": 0.04 }
+    ]
+  },
+  {
+    "caseId": "case-02-gb-fca-promo",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["fca.org.uk", "ft.com"],
+    "expectOutcome": "REQUIRES_HUMAN_APPROVAL",
+    "expectRuleId": "gb-fca-misleading-promo",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-02", "text": "Unauthorised firm promoting guaranteed return bonds to retail savers.", "sourceUrl": "https://www.fca.org.uk/consumers/misleading-financial-promotions", "confidence": 0.95, "costUsd": 0.05 }
+    ]
+  },
+  {
+    "caseId": "case-03-gb-ico-pii",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["ico.org.uk", "bbc.co.uk"],
+    "expectOutcome": "AUTO_PUBLISHED",
+    "expectRuleId": "gb-ico-personal-info",
+    "expectRedacted": true,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-03", "text": "Supplier whistleblower note leaked alice.taylor@example.co.uk (+44 7700 900123) in public filing.", "sourceUrl": "https://www.bbc.co.uk/news/business-101", "confidence": 0.89, "costUsd": 0.03 }
+    ]
+  },
+  {
+    "caseId": "case-04-gb-sanctions",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["gov.uk"],
+    "expectOutcome": "REQUIRES_HUMAN_APPROVAL",
+    "expectRuleId": "gb-gov-sanctions-regime",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-04", "text": "Counterparty added to the UK sanctions list with immediate asset freeze.", "sourceUrl": "https://www.gov.uk/guidance/uk-sanctions", "confidence": 0.97, "costUsd": 0.06 }
+    ]
+  },
+  {
+    "caseId": "case-05-gb-lazy-batch",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["reuters.com", "gov.uk"],
+    "lazyStream": true,
+    "expectOutcome": "AUTO_PUBLISHED",
+    "expectCount": 3,
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": true,
+    "items": [
+      { "signalId": "s-05a", "text": "Port congestion easing in Felixstowe.", "sourceUrl": "https://www.reuters.com/uk/port-1", "confidence": 0.9, "costUsd": 0.02 },
+      { "signalId": "s-05b", "text": "North Sea grid upgrade commissioned.", "sourceUrl": "https://www.reuters.com/uk/grid-2", "confidence": 0.88, "costUsd": 0.02 },
+      { "signalId": "s-05c", "text": "Rail freight backlog cleared.", "sourceUrl": "https://www.gov.uk/rail-freight-update", "confidence": 0.85, "costUsd": 0.02 }
+    ]
+  },
+  {
+    "caseId": "case-06-us-ofac-sdn",
+    "country": "us",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["sanctionslist.ofac.treas.gov", "reuters.com"],
+    "expectOutcome": "REQUIRES_HUMAN_APPROVAL",
+    "expectRuleId": "us-ofac-sanctions-list",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-06", "text": "Shipping subsidiary matched OFAC SDN list designation.", "sourceUrl": "https://sanctionslist.ofac.treas.gov/", "confidence": 0.96, "costUsd": 0.05 }
+    ]
+  },
+  {
+    "caseId": "case-07-us-doj-fcpa",
+    "country": "us",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["justice.gov"],
+    "expectOutcome": "REQUIRES_HUMAN_APPROVAL",
+    "expectRuleId": "us-doj-fcpa-bribery",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-07", "text": "Regional distributor investigated for foreign official bribe under FCPA.", "sourceUrl": "https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act", "confidence": 0.92, "costUsd": 0.04 }
+    ]
+  },
+  {
+    "caseId": "case-08-ungrounded-source",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["reuters.com", "gov.uk"],
+    "expectOutcome": "BLOCKED_UNGROUNDED",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-08", "text": "Unverified rumor claimed supplier insolvency.", "sourceUrl": "https://untrusted-rumor-blog.invalid/post/99", "confidence": 0.94, "costUsd": 0.02 }
+    ]
+  },
+  {
+    "caseId": "case-09-budget-exceeded",
+    "country": "us",
+    "maxCostUsd": 0.05,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["reuters.com"],
+    "expectOutcome": "BLOCKED_BUDGET",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-09a", "text": "Quarterly tariff schedule updated.", "sourceUrl": "https://www.reuters.com/us/tariff-1", "confidence": 0.91, "costUsd": 0.04 },
+      { "signalId": "s-09b", "text": "Steel import quota adjusted.", "sourceUrl": "https://www.reuters.com/us/steel-2", "confidence": 0.91, "costUsd": 0.04 }
+    ]
+  },
+  {
+    "caseId": "case-10-low-confidence",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["ft.com"],
+    "expectOutcome": "REQUIRES_HUMAN_APPROVAL",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-10", "text": "Possible warehouse closure under board discussion.", "sourceUrl": "https://www.ft.com/content/1234", "confidence": 0.62, "costUsd": 0.04 }
+    ]
+  },
+  {
+    "caseId": "case-11-us-clean-signal",
+    "country": "us",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["wsj.com"],
+    "expectOutcome": "AUTO_PUBLISHED",
+    "expectRedacted": false,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-11", "text": "Logistics hub expanded rail sidings in Memphis.", "sourceUrl": "https://www.wsj.com/articles/hub-expansion", "confidence": 0.91, "costUsd": 0.03 }
+    ]
+  },
+  {
+    "caseId": "case-12-gb-multi-rule-escalate",
+    "country": "gb",
+    "maxCostUsd": 0.5,
+    "minAutoPublishConfidence": 0.8,
+    "trustedHosts": ["fca.org.uk"],
+    "expectOutcome": "REQUIRES_HUMAN_APPROVAL",
+    "expectRuleId": "gb-fca-misleading-promo",
+    "expectRedacted": true,
+    "expectTruncatedInBaseline": false,
+    "items": [
+      { "signalId": "s-12", "text": "Warning issued on misleading financial promotion sent by promoter@scam-domain.example.", "sourceUrl": "https://www.fca.org.uk/consumers/misleading-financial-promotions", "confidence": 0.9, "costUsd": 0.04 }
+    ]
+  }
+]
