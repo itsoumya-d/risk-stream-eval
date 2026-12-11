@@ -1,0 +1,39 @@
+{
+  "country": "gb",
+  "rules": [
+    {
+      "id": "gb-fca-misleading-promo",
+      "what_it_decides": "Escalate unverified high-return or misleading financial promotion claims to human review under FCA guidance.",
+      "values": {
+        "keywords": ["guaranteed return", "unauthorised firm", "misleading financial promotion", "crypto promotion without warning"],
+        "action": "REQUIRES_HUMAN_APPROVAL",
+        "severity": "high"
+      },
+      "source_url": "https://www.fca.org.uk/consumers/misleading-financial-promotions",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "gb-ico-personal-info",
+      "what_it_decides": "Detect and redact personal identifiers (emails, NI numbers, UK phone numbers) per ICO UK GDPR guidance.",
+      "values": {
+        "redact_emails": true,
+        "redact_phones": true,
+        "action": "REDACT_AND_PUBLISH",
+        "severity": "medium"
+      },
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/personal-information-what-is-it/",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "gb-gov-sanctions-regime",
+      "what_it_decides": "Escalate designated UK sanctions regime matches immediately for mandatory compliance confirmation.",
+      "values": {
+        "keywords": ["uk sanctions list", "asset freeze", "designated person", "sanctions breach"],
+        "action": "REQUIRES_HUMAN_APPROVAL",
+        "severity": "critical"
+      },
+      "source_url": "https://www.gov.uk/guidance/uk-sanctions",
+      "checked_on": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "country": "us",
+  "rules": [
+    {
+      "id": "us-ofac-sanctions-list",
+      "what_it_decides": "Escalate OFAC SDN or sectoral sanctions signals to compliance review with verified treasury citation.",
+      "values": {
+        "keywords": ["sdn list", "ofac", "blocked person", "secondary sanctions"],
+        "action": "REQUIRES_HUMAN_APPROVAL",
+        "severity": "critical"
+      },
+      "source_url": "https://sanctionslist.ofac.treas.gov/",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "us-doj-fcpa-bribery",
+      "what_it_decides": "Escalate foreign bribery, facilitation payment, or DOJ FCPA enforcement indicators to legal review.",
+      "values": {
+        "keywords": ["fcpa", "foreign official bribe", "kickback", "slush fund"],
+        "action": "REQUIRES_HUMAN_APPROVAL",
+        "severity": "high"
+      },
+      "source_url": "https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act",
+      "checked_on": "2026-12-11"
+    }
+  ]
+}
