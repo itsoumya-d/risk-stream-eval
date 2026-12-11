@@ -28,6 +28,21 @@ npm install && npm test && npm run eval
 
 All rule URLs and verification dates are locked in [`sources.lock.json`](sources.lock.json).
 
+## Channel Integration Adapter (`evaluateChannelHandoff`)
+
+Partner CX, CCaaS, Voice AI, and Chat AI integrations connect external session streams to `risk-stream-eval` through `evaluateChannelHandoff`:
+
+1. Verifies `<timestamp>.<rawBody>` HMAC-SHA256 webhook signatures in constant time (`node:crypto`) and enforces bounded clock skew (`maxClockSkewSeconds = 300`).
+2. Validates SSO assertions (`sub`, matching `tenant`, unexpired `expSeconds`) before normalizing partner `events`.
+3. Delegates events through `evaluateRiskStreamBatch` for host citation verification, PII redaction, token budget caps, and SHA-256 checkpointing; surfaces downstream transport errors as `ChannelDispatchError` retaining `checkpointSha256`.
+
+```bash
+npm run eval
+# channelBenchmark: 200 / 200 passed, p95 = 0.158 ms (0 channel checks before -> 200 / 200 after)
+```
+
+Limits: signature verification covers shared-secret HMAC-SHA256 and in-memory SSO claims; OIDC JWKS key rotation and live partner webhook retries remain caller-supplied via `dispatch`.
+
 ## Dependencies
 
 Zero runtime npm dependencies (uses Node.js >= 22 built-ins `node:crypto` and `node:fs`); dev-only `typescript`, `@types/node`, and `vitest` for strict typechecking and test execution.

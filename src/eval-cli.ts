@@ -1,4 +1,6 @@
+import { evaluateChannelBenchmark } from "./channel_adapter.js";
 import { evaluateRiskStreamSuite } from "./gate.js";
 
 const summary = await evaluateRiskStreamSuite();
-console.log(JSON.stringify(summary, null, 2));
+const channelBenchmark = await evaluateChannelBenchmark(200);
+console.log(JSON.stringify({ ...summary, channelBenchmark }, null, 2));
