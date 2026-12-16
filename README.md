@@ -43,6 +43,17 @@ npm run eval
 
 Limits: signature verification covers shared-secret HMAC-SHA256 and in-memory SSO claims; OIDC JWKS key rotation and live partner webhook retries remain caller-supplied via `dispatch`.
 
+## Idempotent Gateway & Tenant Job Runner (`IdempotentGatewayRunner`)
+
+`IdempotentGatewayRunner` (`src/idempotent_gateway.ts`) wraps typed async model/media gateway calls with tenant-scoped idempotency keys (`(tenantId, idempotencyKey)`), SHA-256 payload conflict detection (`IdempotencyConflictError`), exact integer-cent budget caps (`maxCostCents`), request identity preservation across upstream failures (`PENDING_RETRY` -> safe retry recovery), and automatic `[REDACTED]` secret stripping in `UpstreamGatewayError` messages.
+
+```bash
+npm run eval
+# gatewayBenchmark: 5 / 12 naive before -> 12 / 12 safe after (deduplicated replays, tenant isolation, zero secret leaks)
+```
+
+Limits: stores job receipts in an in-memory `Map` and calls injected `GatewayExecutor` callbacks rather than persisting to PostgreSQL RLS tables or `pg-boss` queues directly.
+
 ## Dependencies
 
 Zero runtime npm dependencies (uses Node.js >= 22 built-ins `node:crypto` and `node:fs`); dev-only `typescript`, `@types/node`, and `vitest` for strict typechecking and test execution.
