@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "passThreshold": 90,
+  "maxRounds": 3,
+  "checks": [
+    {
+      "id": "country_format",
+      "description": "Country code is trimmed and lowercase 2-letter ISO format.",
+      "weight": 15,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "confidence_range",
+      "description": "Every entry confidence score is finite and within [0, 1].",
+      "weight": 20,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "summary_consistency",
+      "description": "materializedCount, totalCostUsd, budgetRemainingUsd, and outcomeCounts match entries.",
+      "weight": 25,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "checkpoint_digest",
+      "description": "checkpointSha256 matches the deterministic SHA-256 of canonical report content.",
+      "weight": 15,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "citation_grounded",
+      "description": "Every AUTO_PUBLISHED entry carries a non-empty https:// sourceUrl citation.",
+      "weight": 25,
+      "threshold": 1,
+      "kind": "human"
+    }
+  ]
+}
