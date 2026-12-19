@@ -62,3 +62,20 @@ Zero runtime npm dependencies (uses Node.js >= 22 built-ins `node:crypto` and `n
 
 - Additional jurisdiction packs (`eu`, `de`, `nl`, `sg`) beyond `gb` and `us`.
 - Live AWS SQS consumer acknowledgment callbacks and persistent Postgres checkpoint storage (supplied in-memory via `evaluateRiskStreamBatch`).
+
+## Verify-and-Repair Loop (`rubric.json` + JSONL Ledger)
+
+`src/verify_repair.ts` scores any `StreamBatchReport` from `0` to `100` using `rubric.json`, mechanically repairs safe faults in at most `3` rounds (recording one JSONL line per round), and reports non-mechanical faults (such as missing `https://` citations on `AUTO_PUBLISHED` signals) for human review without guessing.
+
+| Check ID | Weight | Kind | Rule |
+| --- | ---: | --- | --- |
+| `country_format` | 15 | mechanical | Lowercase 2-letter ISO code |
+| `confidence_range` | 20 | mechanical | Finite confidence in `[0, 1]` |
+| `summary_consistency` | 25 | mechanical | Counts, cost, and budget match entries |
+| `checkpoint_digest` | 15 | mechanical | SHA-256 matches canonical report |
+| `citation_grounded` | 25 | human | `AUTO_PUBLISHED` entries carry `https://` `sourceUrl` |
+
+Before -> after example (`npx vitest run tests/verify_repair.test.ts`):
+- Mechanical-fault fixture (`country: " US "`, `confidence: 1.45`, stale totals/digest): **`25/100` before -> `100/100` after 1 round** (1 JSONL ledger entry written).
+- Non-mechanical fixture (missing `sourceUrl` on `AUTO_PUBLISHED`): stays **`75/100`**, `sourceUrl` untouched, escalated in `humanIssues`.
+
