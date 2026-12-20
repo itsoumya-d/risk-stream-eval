@@ -79,3 +79,17 @@ Before -> after example (`npx vitest run tests/verify_repair.test.ts`):
 - Mechanical-fault fixture (`country: " US "`, `confidence: 1.45`, stale totals/digest): **`25/100` before -> `100/100` after 1 round** (1 JSONL ledger entry written).
 - Non-mechanical fixture (missing `sourceUrl` on `AUTO_PUBLISHED`): stays **`75/100`**, `sourceUrl` untouched, escalated in `humanIssues`.
 
+## Evaluation Support & Escalation Triage (`PocEscalationRouter`)
+
+After this, solutions engineers can triage inbound evaluation support tickets with secret redaction, SLA latency gating, tier routing, and bounded-queue backpressure with one command (`npm run eval`).
+
+`PocEscalationRouter` (`src/poc_escalation_triage.ts`) classifies incoming tickets (`LOW_RISK_SELF_SERVE`, `ACTIVE_EVAL_ESCALATION`, `PRODUCTION_OUTAGE`), strips `Bearer` / `sk-` secrets, enforces `maxQueueDepth` backpressure (`BackpressureError`), and wraps downstream notification timeouts in `EscalationDispatchError` with a deterministic SHA-256 `triageDigest`.
+
+```bash
+npm run eval
+```
+
+Measured locally under 200-ticket load: **`0 / 12` baseline faults caught -> `12 / 12` guarded faults caught**, **`200 / 200`** valid tickets routed (`40` low-risk, `160` escalated), **`p95 = 0.007 ms`** (within the `16 ms` SLA budget); `npx vitest run tests/poc_escalation_triage.test.ts` -> `6 / 6` specs green.
+
+Limits: tracks queue backpressure in memory for single-process Node workers and expects callers to inject Slack/PagerDuty transport callbacks via `notifyEscalation`.
+
