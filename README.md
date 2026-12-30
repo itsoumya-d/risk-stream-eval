@@ -104,3 +104,12 @@ npm run eval
 
 Limits: runs in-memory with caller-supplied `LifecycleStepExecutor` callbacks; does not send live outbound email/SMS or persist workflow checkpoints to a database.
 
+## Native core (Rust)
+
+`rust/verify_webhook_signature` is the Rust version of `verifyWebhookSignature` in `src/channel_adapter.ts`. It validates `<timestamp>.<rawBody>` HMAC-SHA256 webhook signatures in constant time and enforces a bounded clock-skew window using only the Rust standard library.
+
+Why native: It runs without a Node runtime, enforces `#![forbid(unsafe_code)]`, and turns extreme timestamp differences into a typed error via checked `i64` arithmetic.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 14 cases of `fixtures/verify_webhook_signature.json`, which `scripts/native_fixtures.mjs` writes by running the original.

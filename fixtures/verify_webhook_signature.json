@@ -1,0 +1,174 @@
+{
+  "unit": "verify_webhook_signature",
+  "source": "src/channel_adapter.ts:verifyWebhookSignature",
+  "cases": [
+    {
+      "name": "valid_basic",
+      "args": [
+        "{\"event\":\"ping\"}",
+        "cd7e71ba36756efbc3413b1b978c6d70974f1afd9b6de4693a6d0fc5937eb6f9",
+        1700000000,
+        1700000010,
+        "test-secret",
+        300
+      ],
+      "expected": null
+    },
+    {
+      "name": "valid_uppercase_hex",
+      "args": [
+        "{\"sessionId\":\"s1\"}",
+        "12BFE8A98F012EE61F9BF84BFAB406EC1717D42F083C0FBE422D005E03327FB4",
+        1700000100,
+        1700000150,
+        "key-alpha",
+        300
+      ],
+      "expected": null
+    },
+    {
+      "name": "valid_past_skew_boundary",
+      "args": [
+        "{\"ok\":true}",
+        "d9ef6794f826e8248765dd470bcd2d025abb1093872b98abd8b0b66539603e42",
+        1700000000,
+        1700000300,
+        "sec-1",
+        300
+      ],
+      "expected": null
+    },
+    {
+      "name": "valid_future_skew_boundary",
+      "args": [
+        "{\"dir\":\"fwd\"}",
+        "5479345c4775e2c0b019d45838d024b9dd094d0ecd1cf1bb7b91a08fccb3178b",
+        1700000600,
+        1700000300,
+        "sec-2",
+        300
+      ],
+      "expected": null
+    },
+    {
+      "name": "valid_custom_skew",
+      "args": [
+        "payload=42",
+        "8f7df2f6ff20aa2ca7412be4239cb7f40432b8dbb340c00b26f7f533d441d7fe",
+        1700001000,
+        1700001060,
+        "whsec_demo",
+        60
+      ],
+      "expected": null
+    },
+    {
+      "name": "valid_multiline_body",
+      "args": [
+        "line1\nline2\nline3",
+        "f8d841de271e77406852367c2b0001a6087db176bf30cdb29c839935a90d9c70",
+        1700002000,
+        1700002005,
+        "k",
+        10
+      ],
+      "expected": null
+    },
+    {
+      "name": "unicode_valid_body",
+      "args": [
+        "{\"msg\":\"café 日本語 🔐\"}",
+        "b069d82da70bdc2d54321cc34e18754d6e304942c7c6b9c536eb800d471ca437",
+        1700003000,
+        1700003000,
+        "u-secret",
+        30
+      ],
+      "expected": null
+    },
+    {
+      "name": "zero_max_skew_exact",
+      "args": [
+        "{\"exact\":1}",
+        "4c49277a8efff55e2df0c08b0aa3eb4b5c658cb9dd20a82f055fda5f6e797c66",
+        1700004000,
+        1700004000,
+        "exact-key",
+        0
+      ],
+      "expected": null
+    },
+    {
+      "name": "empty_raw_body",
+      "args": [
+        "   \t\n  ",
+        "97f41ae2d71c39b8d2d9809b78b8fd956890740071d6207c360223f6c0a080d2",
+        1700000000,
+        1700000000,
+        "s",
+        300
+      ],
+      "error": "StreamValidationError"
+    },
+    {
+      "name": "invalid_empty_secret",
+      "args": [
+        "{\"a\":1}",
+        "ab7bd212df57f3ef4ea3c17d4a1a71d8981ef595d4cd699b62517c68d89192a2",
+        1700000000,
+        1700000000,
+        "",
+        300
+      ],
+      "error": "ChannelAuthError"
+    },
+    {
+      "name": "invalid_malformed_hex",
+      "args": [
+        "{\"a\":1}",
+        "not-a-valid-hex-signature",
+        1700000000,
+        1700000000,
+        "s",
+        300
+      ],
+      "error": "ChannelAuthError"
+    },
+    {
+      "name": "invalid_wrong_signature",
+      "args": [
+        "{\"a\":1}",
+        "5eb7741e4b1baaa663f1221f3a40a099946c2bb54ae346f5660b553ae22ed30e",
+        1700000000,
+        1700000000,
+        "s",
+        300
+      ],
+      "error": "ChannelAuthError"
+    },
+    {
+      "name": "limit_clock_skew_exceeded",
+      "args": [
+        "{\"a\":1}",
+        "ab7bd212df57f3ef4ea3c17d4a1a71d8981ef595d4cd699b62517c68d89192a2",
+        1700000000,
+        1700000301,
+        "s",
+        300
+      ],
+      "error": "ChannelAuthError"
+    },
+    {
+      "name": "negative_max_skew",
+      "args": [
+        "{\"a\":1}",
+        "ab7bd212df57f3ef4ea3c17d4a1a71d8981ef595d4cd699b62517c68d89192a2",
+        1700000000,
+        1700000000,
+        "s",
+        -1
+      ],
+      "error": "ChannelAuthError"
+    }
+  ]
+}

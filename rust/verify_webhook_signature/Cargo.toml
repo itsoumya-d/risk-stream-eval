@@ -1,0 +1,10 @@
+[package]
+name = "verify_webhook_signature"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1"
