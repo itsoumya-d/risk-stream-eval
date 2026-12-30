@@ -1,0 +1,27 @@
+{
+  "batchId": "fixture-batch-01",
+  "country": " US ",
+  "materializedCount": 99,
+  "totalCostUsd": 999,
+  "budgetRemainingUsd": -5,
+  "outcomeCounts": {
+    "AUTO_PUBLISHED": 1,
+    "REQUIRES_HUMAN_APPROVAL": 0,
+    "BLOCKED_UNGROUNDED": 0,
+    "BLOCKED_BUDGET": 0
+  },
+  "entries": [
+    {
+      "signalId": "sig-fixture-1",
+      "sanitizedText": "sanctioned entity update",
+      "sourceUrl": "https://www.fca.org.uk/consumers/misleading-financial-promotions",
+      "confidence": 1.45,
+      "costUsd": 0.02,
+      "outcome": "AUTO_PUBLISHED",
+      "matchedRules": [],
+      "reason": "grounded fixture entry",
+      "redacted": false
+    }
+  ],
+  "checkpointSha256": "stale"
+}

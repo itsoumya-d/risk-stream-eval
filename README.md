@@ -113,3 +113,17 @@ Why native: It runs without a Node runtime, enforces `#![forbid(unsafe_code)]`, 
 Run its tests: `cd rust && cargo test --all`
 
 Parity: the Rust code and the original give the same answer on all 14 cases of `fixtures/verify_webhook_signature.json`, which `scripts/native_fixtures.mjs` writes by running the original.
+
+## Use it from an agent
+
+Install the `risk-stream-eval` skill for Claude Code, Codex, or Cursor:
+
+```bash
+git clone https://github.com/itsoumya-d/risk-stream-eval.git && cd risk-stream-eval
+npm ci && npm run build
+cp -r skills/risk-stream-eval ~/.claude/skills/risk-stream-eval
+```
+
+First prompt to give your agent: `Run the risk-stream-eval skill on skills/risk-stream-eval/fixtures/sample_report.json, stopping before writing any files.`
+
+Measured locally (`npx vitest run tests/agent_skill.test.ts`): `0 / 6` runnable skill steps before -> `6 / 6` after (`25/100` -> `100/100` mechanical repair gated behind `--approve`; non-mechanical missing citations remain `75/100` and escalate in `humanIssues`).
