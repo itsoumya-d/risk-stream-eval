@@ -93,3 +93,14 @@ Measured locally under 200-ticket load: **`0 / 12` baseline faults caught -> `12
 
 Limits: tracks queue backpressure in memory for single-process Node workers and expects callers to inject Slack/PagerDuty transport callbacks via `notifyEscalation`.
 
+## Sales Lifecycle Agent Workflow Gate (`runLifecycleWorkflow`)
+
+`src/lifecycle_workflow.ts` orchestrates typed multi-step sales lifecycle workflows (`LEAD_QUALIFICATION`, `MEETING_PREP`, `LIVE_ASSIST`, `ROLEPLAY_PRACTICE`, `OUTBOUND_DRAFT`, `FOLLOW_UP`) with integer-cent budget caps (`maxCostCents`), opt-in consent gating for external stages (`BLOCKED_NO_CONSENT`), trusted-HTTPS citation checks (`BLOCKED_UNGROUNDED`), secret/email redaction, timeout-wrapped step execution (`LifecycleStepError` preserving `checkpointSha256`), and exact step accounting (`stepsIn === stepsCompleted + stepsHeld + stepsBlocked`).
+
+```bash
+npm run eval
+# lifecycleBenchmark: cases = 12, naiveSafe = 4 -> guardedSafe = 12 (passed: true)
+```
+
+Limits: runs in-memory with caller-supplied `LifecycleStepExecutor` callbacks; does not send live outbound email/SMS or persist workflow checkpoints to a database.
+
