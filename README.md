@@ -127,3 +127,18 @@ cp -r skills/risk-stream-eval ~/.claude/skills/risk-stream-eval
 First prompt to give your agent: `Run the risk-stream-eval skill on skills/risk-stream-eval/fixtures/sample_report.json, stopping before writing any files.`
 
 Measured locally (`npx vitest run tests/agent_skill.test.ts`): `0 / 6` runnable skill steps before -> `6 / 6` after (`25/100` -> `100/100` mechanical repair gated behind `--approve`; non-mechanical missing citations remain `75/100` and escalate in `humanIssues`).
+
+## Stateful Durable Agent Workflow (`runDurableWorkflow`)
+
+`src/durable_workflow.ts` runs and resumes multi-step agent workflows across process restarts, retries, timeouts, and long-lived external events without replaying completed steps.
+
+- **Atomic verified checkpoints (`FileCheckpointStore`):** temp-file write + rename with SHA-256 digest verification (`CheckpointCorruptError` on malformed JSON or tampering).
+- **Pause/resume & TTL:** steps can pause with `waitForEvent` (`WAITING`) and resume when a matching `resumeEvent` arrives; stale sessions past `maxAgeMs` transition to `EXPIRED`.
+- **Bounded retries & step accounting:** `timeoutMs` and `maxAttempts` raise `StepExecutionError` retaining `checkpointSha256`; `completedStepIds.length + remainingStepIds.length === steps.length`.
+
+```bash
+npx vitest run tests/durable_workflow.test.ts
+# 0 / 7 durable workflow checks before -> 7 / 7 after (crash resume, event handoff, corruption check, timeout/TTL, idempotent replay)
+```
+
+Limits: persists checkpoints as local JSON files via `FileCheckpointStore`; multi-worker distributed locking and SQL storage backends require a caller-supplied `CheckpointStore` implementation.
