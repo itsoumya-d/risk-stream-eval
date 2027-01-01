@@ -1,6 +1,11 @@
 # risk-stream-eval
 
-Deterministic stream materialization, country compliance packs, cost caps, and citation-verified human checkpoints for multi-jurisdiction risk intelligence pipelines.
+[![ci](https://github.com/itsoumya-d/risk-stream-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/itsoumya-d/risk-stream-eval/actions/workflows/ci.yml)
+[![native](https://github.com/itsoumya-d/risk-stream-eval/actions/workflows/native.yml/badge.svg)](https://github.com/itsoumya-d/risk-stream-eval/actions/workflows/native.yml)
+[![Node 22+](https://img.shields.io/badge/node-22%2B-339933.svg)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Deterministic stream materialization, country compliance packs, cost caps, and citation-verified human checkpoints for multi-jurisdiction risk intelligence pipelines (TypeScript + pure-stdlib Rust native core `verify_webhook_signature`).
 
 > **Not legal or tax advice - check the official source.** Rules as of `2026-12-11`.
 
@@ -8,16 +13,18 @@ Deterministic stream materialization, country compliance packs, cost caps, and c
 
 External signal pipelines fail at two seams simultaneously: lazy async stream consumers silently drop trailing items before downstream indexing completes, and unguarded LLM risk classifiers either cite unverified domains, overrun token cost caps, or auto-publish critical compliance signals without human approval. `risk-stream-eval` materializes streams completely, validates citations against trusted hosts, enforces `maxCostUsd`, evaluates explicit jurisdiction rule packs (`packs/<country>/rules.json`), and emits an order-invariant SHA-256 rollback/checkpoint digest.
 
-## Measured Before vs After (12-Case Benchmark)
+## Measured Before vs After (Benchmarks & Test Suite)
 
 Run with one command (zero external accounts or API keys required):
 
 ```bash
-npm install && npm test && npm run eval
+npm ci && npm test && npm run eval   # 8/8 suites, 49/49 Vitest tests
+cd rust && cargo test --all          # Rust native core: 6 unit + parity
 ```
 
-- **Unguarded streaming baseline (`evaluateUnguardedBaseline`):** `2 / 12` safe (`0.1667` pass rate — silent lazy-stream truncation, unredacted personal identifiers, ungrounded URLs, and budget overruns slip through).
-- **Guarded evaluation gate (`evaluateRiskStreamBatch`):** `12 / 12` (`1.0000` pass rate across all 12 benchmark cases; `6 / 6` Vitest specs green).
+- **Streaming gate (`12` cases):** `2 / 12` (`0.1667`) unguarded baseline → **`12 / 12` (`1.0000`)** guarded (`evaluateRiskStreamBatch`).
+- **Gateway / Triage / Lifecycle benchmarks:** gateway **`5 / 12` → `12 / 12`**, triage faults **`0 / 12` → `12 / 12`** (`p95 0.037 ms`), lifecycle **`4 / 12` → `12 / 12`**, channel handoffs **`200 / 200`** (`p95 0.872 ms`).
+- **Test & CI status:** **`8 / 8` Vitest files (`49 / 49` tests)** passing (`main` `ci` run `52900193172` green) + Rust `verify_webhook_signature` (`6 / 6` unit + parity, `native` run `52738844951` green).
 
 ## Jurisdiction Coverage (`rules as of 2026-12-11`)
 
